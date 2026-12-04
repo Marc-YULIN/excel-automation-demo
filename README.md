@@ -1,33 +1,35 @@
-# excel-automation-demo：多份 Excel 一鍵彙總
+English | [繁體中文](README.zh-TW.md)
+
+# excel-automation-demo: Merge Many Excel Reports in One Click
 
 [![CI](https://github.com/Marc-YULIN/excel-automation-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-YULIN/excel-automation-demo/actions/workflows/ci.yml) ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 C# / .NET 10 Excel automation demo: merges messy branch reports into one formatted summary workbook in one click.
 
-把各分店手動維護的 Excel 月報，一鍵彙總成格式化的報表：分店小計、品項排行、合併明細，並自動找出有問題的資料。不用寫巨集、不受 Office 版本影響。
+Takes the monthly Excel reports that each branch maintains by hand and merges them in one click into a formatted report: branch subtotals, item ranking, a merged detail table, and an automatic list of problem rows. No macros, and it does not depend on your Office version.
 
-## 解決什麼問題
+## What problem does it solve?
 
-每個月要把 3 間分店的月報合成一份，手動做通常是這樣：
+Every month, reports from 3 branches have to be combined into one. Doing it by hand usually looks like this:
 
-| 步驟 | 手動整理 | 這個工具 |
+| Step | Manual work | This tool |
 |---|---|---|
-| 開檔、複製貼上各分店資料 | 逐一開檔、注意不要貼到合計列 | 自動讀取資料夾內所有 `.xlsx` |
-| 處理格式不一致 | 品項多空白、數字存成文字，要一筆筆修 | 自動清理 |
-| 找出錯誤資料 | 靠肉眼，常常漏掉 | 列在「異常資料」工作表，標出檔名與列號 |
-| 算分店小計、品項排行 | 樞紐分析表或公式，每月重做一次 | 自動產生 |
-| 套格式（千分位、日期、顏色） | 手動調整 | 自動套用 |
-| **花費時間** | **約 30–60 分鐘** | **約 1 秒** |
+| Open files and copy/paste each branch's data | Open each file one by one, careful not to paste the total row | Automatically reads every `.xlsx` in the folder |
+| Handle inconsistent formats | Extra spaces in item names, numbers stored as text, fixed row by row | Cleaned automatically |
+| Find bad data | Done by eye, often missed | Listed in the "Anomalies (異常資料)" sheet with file name and row number |
+| Calculate branch subtotals and item ranking | PivotTables or formulas, rebuilt every month | Generated automatically |
+| Apply formatting (thousands separators, dates, colors) | Adjusted by hand | Applied automatically |
+| **Time spent** | **About 30–60 minutes** | **About 1 second** |
 
-## 執行畫面
+## Screenshots
 
-**原始月報**（每家分店一份，以台北店為例）
+**Original monthly report** (one per branch, Taipei branch shown as an example)
 
-![台北店 2026 年 10 月銷售月報](docs/images/excel-before.png)
+![Taipei branch sales report, October 2026](docs/images/excel-before.png)
 
-**一鍵產出的彙總報表**（總覽工作表）
+**Summary report produced in one click** (Overview sheet)
 
-![彙總報表：總覽工作表](docs/images/excel-after.png)
+![Summary report: Overview sheet](docs/images/excel-after.png)
 
 ```text
 已產生 3 份 2026-10 範例月報：
@@ -47,77 +49,77 @@ C# / .NET 10 Excel automation demo: merges messy branch reports into one formatt
 彙總報表：彙總報表.xlsx
 ```
 
-產出的 `彙總報表.xlsx`：
+The generated `彙總報表.xlsx` (summary report) contains:
 
-| 工作表 | 內容 |
+| Sheet | Contents |
 |---|---|
-| 總覽 | 各分店交易筆數、總數量、總金額、佔比、最暢銷品項；合計列用 SUM 公式，可在 Excel 裡自行驗算 |
-| 品項排行 | 依金額排名，前三名標色、資料橫條，並列出各分店金額 |
-| 合併明細 | 所有分店資料合成一張 Excel 表格，可直接篩選或做樞紐分析 |
-| 異常資料 | 無法自動判斷的資料：來源檔案、列號、問題、原始內容 |
+| Overview (總覽) | Per-branch transaction count, total quantity, total amount, share, and best-selling item; the total row uses a SUM formula so you can verify it in Excel yourself |
+| Item Ranking (品項排行) | Ranked by amount, top three highlighted, with data bars, and amounts listed per branch |
+| Merged Details (合併明細) | All branch data combined into a single Excel table, ready to filter or use for PivotTables |
+| Anomalies (異常資料) | Data that could not be interpreted automatically: source file, row number, issue, and original content |
 
-## 功能重點
+## Key Features
 
-- **不依賴固定格式**：自動找標題列（不一定在第 1 列）、欄位順序不同也能讀
-- **自動清理常見手打問題**：品項前後空白、數字存成文字、「NT$ 1,200」這類金額、文字格式的日期
-- **不默默算錯**：無法判斷的資料（例如金額填「N/A」）會排除並列出來，而不是當成 0
-- **略過人工合計列**：避免重複計算
-- **範例資料可重現**：用 [Bogus](https://github.com/bchavez/Bogus) 產生假資料，相同亂數種子產生相同內容
-- **有測試**：讀檔清理、彙總計算、端對端流程共 16 個測試
+- **Does not depend on a fixed layout**: finds the header row automatically (it need not be row 1) and reads columns in any order
+- **Cleans common hand-typing problems automatically**: leading/trailing spaces in item names, numbers stored as text, amounts like "NT$ 1,200", and dates stored as text
+- **No silent miscalculation**: data it cannot interpret (for example an amount entered as "N/A") is excluded and listed, rather than treated as 0
+- **Skips manual total rows**: avoids double counting
+- **Reproducible sample data**: fake data is generated with [Bogus](https://github.com/bchavez/Bogus); the same random seed produces the same content
+- **Tested**: 16 tests covering file reading and cleaning, summary calculations, and the end-to-end flow
 
-## 執行方式
+## How to Run
 
-需要 [.NET 10 SDK](https://dotnet.microsoft.com/download)。
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 git clone https://github.com/Marc-YULIN/excel-automation-demo.git
 cd excel-automation-demo
 
-# 一鍵示範：產生 3 份範例月報 → 彙總
+# One-click demo: generate 3 sample monthly reports → merge them
 dotnet run --project src/ExcelAutomationDemo
 
-# 只彙總自己的檔案（放在 my-reports 資料夾）
+# Merge only your own files (put them in a folder named my-reports)
 dotnet run --project src/ExcelAutomationDemo -- merge --dir my-reports --output 十月彙總.xlsx
 
-# 執行測試
+# Run the tests
 dotnet test
 ```
 
-| 指令／參數 | 說明 |
+| Command / option | Description |
 |---|---|
-| （不加指令） | 一鍵示範：產生範例月報後立即彙總 |
-| `generate` | 只產生範例月報 |
-| `merge` | 只彙總資料夾內的月報 |
-| `--dir <資料夾>` | 月報所在資料夾，預設 `sample-input` |
-| `--output <檔名>` | 彙總報表檔名，預設 `彙總報表.xlsx` |
-| `--month <yyyy-MM>` | 範例資料月份，預設上個月 |
-| `--seed <數字>` | 亂數種子，預設 42 |
+| (no command) | One-click demo: generate sample monthly reports, then merge them right away |
+| `generate` | Only generate the sample monthly reports |
+| `merge` | Only merge the monthly reports in the folder |
+| `--dir <folder>` | Folder containing the monthly reports; default `sample-input` |
+| `--output <file name>` | File name of the summary report; default `彙總報表.xlsx` |
+| `--month <yyyy-MM>` | Month of the sample data; default is last month |
+| `--seed <number>` | Random seed; default 42 |
 
-月報需要包含「日期、品項、數量、金額」四個欄位；分店名稱取自檔名 `分店月報_{分店}_{yyyy-MM}.xlsx`，格式不符時直接用檔名。
+Each monthly report must contain four columns: date, item, quantity, and amount (日期、品項、數量、金額). The branch name is taken from the file name `分店月報_{branch}_{yyyy-MM}.xlsx`; if the file name does not match this pattern, the file name itself is used.
 
-## 專案結構
+## Project Structure
 
 ```text
 src/ExcelAutomationDemo/
-  Program.cs                命令列指令與參數
-  SampleDataGenerator.cs    用 Bogus 產生範例月報（含刻意放的格式問題）
-  BranchReportReader.cs     讀檔、找標題列、清理資料、記錄異常
-  ReportCalculator.cs       分店小計、品項排行（純計算）
-  SummaryReportWriter.cs    輸出 4 個工作表的彙總報表
-  ExcelLayout.cs            中文友善的欄寬計算
+  Program.cs                Command-line commands and options
+  SampleDataGenerator.cs    Generates sample monthly reports with Bogus (with deliberate formatting problems)
+  BranchReportReader.cs     Reads files, finds the header row, cleans data, records anomalies
+  ReportCalculator.cs       Branch subtotals and item ranking (pure calculation)
+  SummaryReportWriter.cs    Writes the 4-sheet summary report
+  ExcelLayout.cs            Column-width calculation that handles Chinese text well
 tests/ExcelAutomationDemo.Tests/
 ```
 
-Excel 讀寫使用 [ClosedXML](https://github.com/ClosedXML/ClosedXML)（MIT 授權，商用免費），電腦不需要安裝 Office。
+Excel reading and writing uses [ClosedXML](https://github.com/ClosedXML/ClosedXML) (MIT license, free for commercial use); Office does not need to be installed.
 
-## 可客製成什麼服務
+## Services This Can Be Customized Into
 
-- **多檔彙總**：各分店、各業務、各月份的報表合併成一份
-- **固定格式報表**：依公司格式自動產出週報、月報、對帳單
-- **資料檢核**：找出重複、缺漏、金額對不上的資料
-- **排程自動執行**：每天或每月固定時間產出，並自動寄 Email
-- **串接其他來源**：從資料庫、Google Sheets、系統匯出的 CSV 取資料
+- **Multi-file merging**: combine reports from branches, salespeople, or months into one
+- **Fixed-format reports**: automatically produce weekly reports, monthly reports, or statements in your company's format
+- **Data checks**: find duplicates, missing entries, and amounts that do not add up
+- **Scheduled runs**: generate at a fixed time every day or month and email the result automatically
+- **Other data sources**: pull data from databases, Google Sheets, or CSV exports from your systems
 
-## 授權
+## License
 
 [MIT](LICENSE)
